@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Petit quiz 😌</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: white;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 30px;
+  border-radius: 25px;
+  width: 90%;
+  max-width: 420px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  animation: fadeIn 1s ease;
+}
+
+button {
+  background: white;
+  color: #ff4b6e;
+  border: none;
+  padding: 12px 20px;
+  margin: 10px;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+.hidden {
+  display: none;
+}
+
+img, video {
+  width: 100%;
+  border-radius: 20px;
+  margin-top: 20px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* cœurs animés */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="quiz">
+  <h2 id="question">Question 1 : Qui est la personne la plus incroyable du monde ? 😌</h2>
+
+  <div id="answers">
+    <button onclick="next()">Toi évidemment ❤️</button>
+    <button onclick="next()">Toujours toi ❤️</button>
+  </div>
+</div>
+
+
+<div class="card hidden" id="final">
+  <h2>Ruth… Surprise 💖</h2>
+
+  <p>
+    Ruth, merci d’être entrée dans ma vie…<br />
+    Chaque moment avec toi devient un souvenir précieux.<br /><br />
+    — JC ❤️<br /><br />
+    Et ce n’est que le début de notre histoire…
+  </p>
+
+  <!-- VIDÉO SOUVENIR -->
+  <video controls id="video">
+    <source src="video.mp4" type="video/mp4" />
+    Ton navigateur ne supporte pas la vidéo.
+  </video>
+
+  <!-- MUSIQUE DE FOND -->
+  <audio id="music" src="musique.mp3"></audio>
+</div>
+
+
+<script>
+let step = 0;
+
+const questions = [
+  "Qui est le plus romantique ? 💘",
+  "Qui est le plus attentionné ? 🥰",
+  "Qui fait les meilleurs câlins ? 🤍",
+  "Qui est le plus amoureux ? ❤️",
+  "Qui protège le plus l’autre ? 🫶",
+  "Qui nous rend le plus heureux chaque jour ? ✨"
+];
+
+function next() {
+  step++;
+
+  if (step < questions.length) {
+    document.getElementById("question").innerText = questions[step];
+  } else {
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+
+    document.getElementById("music").play();
+    createHearts();
+  }
+}
+
+function createHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = 15 + Math.random() * 25 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
+
